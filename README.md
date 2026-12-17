@@ -80,3 +80,5 @@ El [instalador de Windows](scripts/instalar_en_windows.ps1) prepara esa copia y 
 Deriva de la [referencia conjunta COMMALAGA-SEVILLA](https://github.com/EddySantanaBootcamp3/COMMALAGA-SEVILLA). El [prototipo de Carol](https://github.com/Leneda/andalucia-mobility-flows) se consultó como antecedente y no se copió su implementación. Esta versión individual conserva esos créditos sin atribuir a Carol su desarrollo ni aprobación. Fuentes, fotos y tipografía mantienen sus atribuciones.
 
 Entrega indicada en el contexto del proyecto: **27 de enero de 2027**. Guion individual de **30 minutos**. La revisión de pantalla, teclado, zoom y defensa corresponde al presentador; no se declara certificación WCAG.
+
+Validación comprobada: **27 pruebas aprobadas y 98,90 % de cobertura del núcleo Python**, también en [GitHub Actions](https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/actions/runs/50165644099). Las 22 tareas implementadas están registradas y cerradas con su evidencia.

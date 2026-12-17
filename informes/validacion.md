@@ -18,7 +18,7 @@ La cobertura se limita a src/commalaga. No mide CSS, todos los scripts ni confor
 
 ## Validación remota
 
-La ejecución de GitHub Actions de esta copia quedará registrada en `ci_github.json`. No se reutiliza el identificador de ejecución del repositorio conjunto como evidencia de esta versión.
+**GitHub Actions aprobado:** [ejecución 50165644099](https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/actions/runs/50165644099) sobre el commit `ab90a5021019ca65cb8bc58f84b231b6e879c88d`. Instalación limpia, Black, 27 pruebas, cobertura del 98,90 % y comprobación de entregables correctos. Los metadatos están en `ci_github.json`. La actualización posterior solo registra la evidencia y las tareas; conserva el código verificado.
 
 ## Límites materiales
 

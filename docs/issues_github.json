@@ -1,0 +1,178 @@
+[
+  {
+    "id": "M01",
+    "number": 1,
+    "title": "M01 · [Málaga] Fuentes y contrato de datos",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/1",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "M02",
+    "number": 2,
+    "title": "M02 · [Málaga] Limpieza, validación y cartografía",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/2",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "M03",
+    "number": 3,
+    "title": "M03 · [Málaga] EDA y hallazgos",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/3",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "M04",
+    "number": 4,
+    "title": "M04 · [Málaga] Flujos y dependencia",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/4",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "M05",
+    "number": 5,
+    "title": "M05 · [Málaga] Comparación de días",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/5",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "M06",
+    "number": 6,
+    "title": "M06 · [Málaga] Aplicación y exportación",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/6",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "M07",
+    "number": 7,
+    "title": "M07 · [Málaga] Machine Learning y negocio",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/7",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "M08",
+    "number": 8,
+    "title": "M08 · [Málaga] Pruebas, manuales y defensa",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/8",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "S01",
+    "number": 9,
+    "title": "S01 · [Sevilla] Fuentes y contrato de datos",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/9",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "S02",
+    "number": 10,
+    "title": "S02 · [Sevilla] Limpieza, validación y cartografía",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/10",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "S03",
+    "number": 11,
+    "title": "S03 · [Sevilla] EDA y hallazgos",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/11",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "S04",
+    "number": 12,
+    "title": "S04 · [Sevilla] Flujos y dependencia",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/12",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "S05",
+    "number": 13,
+    "title": "S05 · [Sevilla] Comparación de días",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/13",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "S06",
+    "number": 14,
+    "title": "S06 · [Sevilla] Aplicación y exportación",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/14",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "S07",
+    "number": 15,
+    "title": "S07 · [Sevilla] Machine Learning y negocio",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/15",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "S08",
+    "number": 16,
+    "title": "S08 · [Sevilla] Pruebas, manuales y defensa",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/16",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "C01",
+    "number": 17,
+    "title": "C01 · [Transversal] Arquitectura e integración",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/17",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "C02",
+    "number": 18,
+    "title": "C02 · [Transversal] Identidad y manual de diseño",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/18",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "C03",
+    "number": 19,
+    "title": "C03 · [Transversal] Demo y accesibilidad documentada",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/19",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "C04",
+    "number": 20,
+    "title": "C04 · [Transversal] Documentación y trazabilidad",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/20",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "C05",
+    "number": 21,
+    "title": "C05 · [Transversal] Guía de copia de aprendizaje",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/21",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  },
+  {
+    "id": "C06",
+    "number": 22,
+    "title": "C06 · [Transversal] Presentación y preguntas",
+    "url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/issues/22",
+    "assignee": "EddySantanaBootcamp3",
+    "state": "closed"
+  }
+]

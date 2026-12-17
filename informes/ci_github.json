@@ -1,0 +1,17 @@
+{
+  "repository": "EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO",
+  "run_id": 50165644099,
+  "run_url": "https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/actions/runs/50165644099",
+  "commit": "ab90a5021019ca65cb8bc58f84b231b6e879c88d",
+  "status": "completed",
+  "conclusion": "success",
+  "tests": 27,
+  "core_coverage_pct": 98.8970588235294,
+  "checks": [
+    "Instalación limpia Python 3.12",
+    "Formato Black",
+    "pytest y cobertura",
+    "Enlaces, notebooks y páginas PDF"
+  ],
+  "job_id": 154699990994
+}
