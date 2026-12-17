@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "commalaga-demo-completo"
+version = "1.1.0"
+description = "Análisis reproducible de movilidad de Málaga y Sevilla"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "pandas==2.2.3", "numpy==2.3.5", "requests==2.34.2",
+  "geopandas==1.2.1", "shapely==2.2.0", "duckdb==1.5.6",
+  "scikit-learn==1.8.0", "plotly==6.9.0", "streamlit==1.68.0"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "nbformat>=5,<6", "nbconvert>=7,<8", "ipykernel>=6,<8", "ipython>=8,<10", "matplotlib>=3.8,<4", "reportlab>=4,<5", "pymupdf>=1.24,<2", "black==25.1.0", "pypdf>=6,<7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["commalaga"]
+omit = ["*/__init__.py"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85
