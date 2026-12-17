@@ -1,0 +1,75 @@
+[
+  {
+    "title": "Inteligencia de movilidad para Málaga y Sevilla",
+    "subtitle": "Eddy Santana Batista · Versión individual",
+    "body": "<p class=\"lead\">Flujos hacia las capitales y perfiles territoriales</p><p>Análisis reproducible y aplicación Streamlit</p>",
+    "cover": true,
+    "source": "Fotografía: Daniel Capilla, Wikimedia Commons, CC BY-SA 4.0. Encuadre adaptado"
+  },
+  {
+    "title": "Qué corredores conviene estudiar primero",
+    "subtitle": "Una herramienta para analistas y planificación de transporte",
+    "body": "<p class=\"lead\">Volumen y dependencia responden preguntas diferentes</p><div class=\"cols\"><div><h3>Volumen</h3><p>Localizar los orígenes con más viajes hacia la capital.</p></div><div><h3>Dependencia</h3><p>Medir qué parte de todas las salidas termina en la capital.</p></div></div><p>Contrastar después capacidad, horarios, modo y costes antes de recomendar servicio.</p>",
+    "source": "Preguntas de negocio del proyecto. No se calcula ahorro ni inversión óptima"
+  },
+  {
+    "title": "Cuatro fechas reales y dos provincias",
+    "subtitle": "1 y 2 de marzo de 2023, laborables. 5 y 12, domingos",
+    "body": "<div class=\"numbers\"><div><b>471.893</b><span>filas horarias agregadas</span></div><div><b>209</b><span>municipios DERA</span></div><div><b>149</b><span>zonas MITMA</span></div></div><p>58 zonas de Málaga y 91 de Sevilla. Las agrupaciones _AM conservan sus municipios y su unidad de observación.</p><p>La muestra histórica y la cartografía descargada en 2026 limitan la generalización.</p>",
+    "source": "Transportes, matrices municipales v2 y relación INE–MITMA. IECA, DERA. Manifiesto de la instantánea"
+  },
+  {
+    "title": "Cómo preparamos y comprobamos los datos",
+    "subtitle": "Una misma lógica para las dos provincias",
+    "body": "<table><tr><th>Etapa</th><th>Comprobación</th></tr><tr><td>Descargar</td><td>Fuente oficial, fecha y SHA-256</td></tr><tr><td>Agregar dimensiones</td><td>Sumar viajes legítimos por fecha, zona y hora</td></tr><tr><td>Unir territorio</td><td>Relación INE–MITMA y disolución de polígonos _AM</td></tr><tr><td>Calcular</td><td>Denominador con todos los destinos interzonales</td></tr></table>",
+    "source": "src/commalaga/acquisition.py, validation.py y analysis.py"
+  },
+  {
+    "title": "Málaga: Alhaurín de la Torre encabeza el ranking",
+    "subtitle": "44.000 viajes/día hacia la capital en los laborables observados",
+    "body": "<img class=\"chart\" src=\"malaga_ranking.svg\" alt=\"Ranking de seis zonas de Málaga por viajes medios hacia la capital\"><p>Dependencia de Alhaurín de la Torre: 64,7 % de sus salidas interzonales publicadas.</p>",
+    "source": "Transportes, medias de 1 y 2 de marzo de 2023. Cálculo reproducible en malaga_eda.ipynb"
+  },
+  {
+    "title": "Sevilla: Dos Hermanas concentra más viajes",
+    "subtitle": "77.583 viajes/día hacia la capital en los laborables observados",
+    "body": "<img class=\"chart\" src=\"sevilla_ranking.svg\" alt=\"Ranking de seis zonas de Sevilla por viajes medios hacia la capital\"><p>Dependencia de Dos Hermanas: 49,8 % de sus salidas interzonales publicadas.</p>",
+    "source": "Transportes, medias de 1 y 2 de marzo de 2023. Cálculo reproducible en sevilla_eda.ipynb"
+  },
+  {
+    "title": "Los domingos reducen los flujos de estos dos orígenes",
+    "subtitle": "Comparación entre medias, con dos fechas de cada tipo",
+    "body": "<table><tr><th>Origen</th><th>Laborable</th><th>Domingo</th><th>Cambio</th></tr><tr><td>Alhaurín de la Torre</td><td>44.000</td><td>35.987</td><td>-18,2 %</td></tr><tr><td>Dos Hermanas</td><td>77.583</td><td>42.996</td><td>-44,6 %</td></tr></table><p>Unidad: viajes medios/día hacia la capital. Esta comparación no demuestra el motivo de los desplazamientos.</p>",
+    "source": "Transportes, fechas 1, 2, 5 y 12 de marzo de 2023. informes/*_comparacion.csv"
+  },
+  {
+    "title": "Machine Learning para explorar perfiles similares",
+    "subtitle": "Estandarización y comparación de KMeans con Ward",
+    "body": "<table><tr><th>Provincia</th><th>Candidato</th><th>Grupos</th><th>Silueta</th></tr><tr><td>Málaga</td><td>KMeans</td><td>2</td><td>0,320</td></tr><tr><td>Sevilla</td><td>Ward</td><td>5</td><td>0,311</td></tr></table><p>Variables: dependencia, cambio de salidas, entradas/salidas y logaritmo de volumen.</p><p>La separación interna es moderada. Falta validación en otros periodos y con operadores.</p>",
+    "source": "K=2…5, StandardScaler. informes/*_modelos.csv. Codo, Davies–Bouldin y ARI complementan silueta"
+  },
+  {
+    "title": "Qué hemos probado y qué falta revisar",
+    "subtitle": "La cobertura corresponde al núcleo Python",
+    "body": "<div class=\"numbers\"><div><b>27</b><span>pruebas ejecutadas</span></div><div><b>98,90 %</b><span>cobertura del núcleo</span></div></div><p>Casos límite: bases cero, destinos externos, _AM, geometrías, caché y archivos corruptos.</p><p>La app recorre ambas provincias y todas sus secciones. Queda el ensayo visual y de accesibilidad en el equipo real.</p>",
+    "source": "informes/cobertura.json y tests. La cobertura no certifica WCAG ni toda la interfaz"
+  },
+  {
+    "title": "Demo en directo",
+    "subtitle": "La instantánea evita descargas externas durante la exposición",
+    "body": "<p class=\"lead\"><a class=\"button\" href=\"http://localhost:8501\" target=\"_blank\" rel=\"noopener\">Abrir Streamlit local</a></p><p>Málaga: Top 5, umbral 40 %, mapa y CSV.</p><p>Sevilla: comparación de días y segmentación ML.</p><p>Volver a la presentación para mostrar el código y explicar las decisiones.</p>",
+    "source": "Ejecutar antes: streamlit run streamlit_app.py. Este enlace abre la app en el ordenador del presentador"
+  },
+  {
+    "title": "El código que sostiene los resultados",
+    "subtitle": "Enlaces directos y versión fija para la defensa",
+    "body": "<div id=\"code-links\"><a class=\"code-item\" target=\"_blank\" rel=\"noopener\" href=\"https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/blob/c776aaca1901e081508eec1445ed36658aee1c8f/src/commalaga/acquisition.py#L87-L113\">Descarga y agregación</a><a class=\"code-item\" target=\"_blank\" rel=\"noopener\" href=\"https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/blob/c776aaca1901e081508eec1445ed36658aee1c8f/src/commalaga/acquisition.py#L116-L168\">Unión de municipios y zonas</a><a class=\"code-item\" target=\"_blank\" rel=\"noopener\" href=\"https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/blob/c776aaca1901e081508eec1445ed36658aee1c8f/src/commalaga/analysis.py#L13-L36\">Dependencia y denominador</a><a class=\"code-item\" target=\"_blank\" rel=\"noopener\" href=\"https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/blob/c776aaca1901e081508eec1445ed36658aee1c8f/src/commalaga/analysis.py#L48-L73\">Comparación entre tipos de día</a><a class=\"code-item\" target=\"_blank\" rel=\"noopener\" href=\"https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/blob/c776aaca1901e081508eec1445ed36658aee1c8f/src/commalaga/clustering.py#L24-L72\">Segmentación y validación</a><a class=\"code-item\" target=\"_blank\" rel=\"noopener\" href=\"https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/blob/c776aaca1901e081508eec1445ed36658aee1c8f/tests/test_analysis.py#L19-L28\">Prueba contra una dependencia inflada</a></div><p>Mostrar el denominador, la unión territorial y una prueba que detecta un error real.</p>",
+    "source": "Código en GitHub y copia local del repositorio. La referencia incluye asistencia de IA documentada"
+  },
+  {
+    "title": "Próximo paso: contrastar el servicio real",
+    "subtitle": "Del corredor observado a una evaluación operativa",
+    "body": "<p class=\"lead\">Ampliar periodos y contrastar los perfiles con capacidad, horarios, modos y costes</p><p>Validar estabilidad temporal y explicar incertidumbre antes de recomendar cambios de transporte.</p><h3>Preguntas</h3><p>Eddy Santana Batista · Málaga y Sevilla.</p>",
+    "source": "Limitaciones y mejoras de docs/metodologia.md e informes/resultados.md"
+  }
+]
