@@ -1,0 +1,26 @@
+{
+  "malaga": {
+    "zones": 58,
+    "municipalities": 103,
+    "top_zone": "Alhaurín de la Torre",
+    "top_workday_trips": 43999.789,
+    "top_dependency_pct": 64.66566573533943,
+    "top_holiday_trips": 35987.182,
+    "best_algorithm": "KMeans",
+    "best_k": 2,
+    "silhouette": 0.319527499638185,
+    "ml_zones": 57
+  },
+  "sevilla": {
+    "zones": 91,
+    "municipalities": 106,
+    "top_zone": "Dos Hermanas",
+    "top_workday_trips": 77582.54,
+    "top_dependency_pct": 49.78217194905079,
+    "top_holiday_trips": 42996.143,
+    "best_algorithm": "Ward",
+    "best_k": 5,
+    "silhouette": 0.3114360836009845,
+    "ml_zones": 90
+  }
+}
