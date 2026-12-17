@@ -1,0 +1,62 @@
+@font-face { font-family: Manrope; src: url(../assets/Manrope-Regular.ttf); }
+@font-face { font-family: Manrope; src: url(../assets/Manrope-Bold.ttf); font-weight: 700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #E8F0EC; color: #112B39; font-family: Manrope, Arial, sans-serif; }
+.slide {
+  display: none; position: relative; max-width: 1280px; min-height: 720px;
+  margin: auto; padding: 54px 68px 84px; background: #FAFDFC;
+  border-top: 6px solid #8CCD00;
+}
+.slide.active { display: block; }
+.logo { position: absolute; left: 68px; bottom: 25px; width: 185px; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; color: #315C42; font-weight: 700; margin: 0 0 22px; }
+.slide h1 { font-size: 38px; line-height: 1.16; letter-spacing: -.04em; margin: 0 0 15px; max-width: 28ch; }
+.subtitle { font-size: 20px; color: #0F5C5C; margin: 0 0 25px; }
+.body { font-size: 21px; line-height: 1.48; }
+.body p { margin: 16px 0; }
+.lead { font-size: 28px; font-weight: 700; letter-spacing: -.025em; }
+.source { font-size: 11px; position: absolute; bottom: 25px; left: 285px; right: 60px; color: #435769; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.cols > div { background: #EDF5F0; padding: 15px 25px; border-radius: 14px; }
+.numbers { display: flex; gap: 42px; margin: 30px 0; }
+.numbers > div { border-top: 3px solid #B3D976; padding-top: 15px; }
+.numbers b { display: block; font-size: 56px; color: #0F5C5C; letter-spacing: -.05em; }
+.numbers span { font-size: 17px; }
+.chart { display: block; max-height: 350px; max-width: 100%; margin: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 21px; }
+th { text-align: left; background: #0F5C5C; color: white; font-size: 17px; }
+td, th { padding: 15px; border-bottom: 1px solid #DCE7E5; }
+a { color: #0F5C5C; }
+a:focus-visible, button:focus-visible { outline: 3px solid #183B6B; outline-offset: 3px; }
+.button { background: #377400; color: white; padding: 14px 20px; text-decoration: none; display: inline-block; border-radius: 8px; }
+nav { max-width: 1280px; margin: auto; display: flex; justify-content: center; align-items: center; gap: 25px; padding: 12px; color: #24484C; }
+button { font: inherit; min-height: 44px; background: white; color: #0B2836; border: 1px solid #A9C6B9; border-radius: 8px; padding: 10px 20px; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.cover { background: linear-gradient(90deg, #FFFFFF 25%, #FFFFFFFA 40%, #FFFFFFB3 52%, transparent 76%), url(../assets/hero_0.jpg) right center / auto 100% no-repeat; }
+.cover h1 { font-size: 56px; max-width: 57%; margin-top: 30px; }
+.cover .subtitle, .cover .body { max-width: 53%; }
+.cover .source { background: #FFFFFFF0; padding: 7px; border-radius: 4px; }
+.cover .body { font-size: 20px; }
+.cover .lead { font-size: 24px; }
+.code-item { display: block; margin: 10px 0; font-size: 20px; }
+@media (max-width: 850px) {
+  .slide { padding: 28px 25px 100px; min-height: 100vh; }
+  .slide h1 { font-size: 28px; }
+  .body, .subtitle { font-size: 18px; }
+  .cover h1 { max-width: 95%; font-size: 38px; }
+  .cover { background: #FAFDFC; }
+  .cover .subtitle, .cover .body { max-width: 95%; }
+  .numbers { gap: 20px; flex-wrap: wrap; }
+  .numbers b { font-size: 32px; }
+  .cols { grid-template-columns: 1fr; gap: 15px; }
+  .source { left: 25px; bottom: 12px; font-size: 9px; }
+  .logo { left: 25px; bottom: 55px; width: 140px; }
+  table { font-size: 16px; }
+  td, th { padding: 10px; }
+}
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  body { background: white; }
+  .slide { display: block !important; width: 1280px; height: 720px; page-break-after: always; }
+  nav { display: none; }
+}
