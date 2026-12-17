@@ -1,0 +1,19 @@
+campo,significado,unidad,interpretacion
+date,Fecha de observación,AAAA-MM-DD,Fecha publicada en el archivo nacional
+origin / destination,Zona MITMA de origen / destino,texto,Conserva ceros y sufijo _AM; no siempre es un municipio individual
+hour,Hora de inicio del viaje,0–23,Periodo horario original
+trips,Viajes estimados publicados,viajes,"No son personas únicas, vehículos ni pasajeros de un modo concreto"
+trip_km,Suma publicada de viajes por kilómetros,viajes·km,No es distancia de una línea del mapa
+zone_id,Identificador de zona territorial,texto,Vinculado a municipios mediante la relación oficial
+members,Municipios incluidos en una zona,texto,Lista informativa; no reparte viajes por municipio
+outbound / inbound,Media de salidas / entradas interzonales,viajes/día,Suma sobre todas las fechas observadas / número de fechas
+to_capital,Media de viajes interzonales hacia la capital,viajes/día,Excluye viajes intrazonales
+dependency_pct,Parte de salidas que termina en la capital,%,100 × to_capital / outbound; sin denominador queda ausente
+change_pct,Cambio relativo festivo frente a laborable hacia capital,%,100 × (festivo − laborable) / laborable; base cero queda ausente
+outbound_change_pct,Cambio relativo de todas las salidas,%,Se usa como variable del agrupamiento
+balance_ratio,Entradas / salidas en laborable,ratio,Variable ML sin interpretación causal
+log_outbound,Logaritmo natural de 1 + salidas,log(viajes/día),Reduce asimetría de tamaño antes de estandarizar
+net_inbound,Entradas menos salidas,viajes/día,No equivale a migración ni a residencia
+cluster,Grupo exploratorio,entero,Etiqueta arbitraria; no es una clase oficial ni un nivel de calidad
+silhouette,Separación y cohesión interna,−1 a 1,Mayor suele ser mejor; no es exactitud predictiva
+stability_ari,Acuerdo de KMeans entre semillas,índice ARI,No mide estabilidad temporal ni causalidad
