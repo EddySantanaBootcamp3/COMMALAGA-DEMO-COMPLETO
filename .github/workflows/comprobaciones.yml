@@ -1,0 +1,33 @@
+name: Pruebas y aplicación
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.py'
+      - 'pyproject.toml'
+      - 'requirements.txt'
+      - 'data/processed/**'
+      - '.github/workflows/**'
+      - 'assets/**'
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      LOKY_MAX_CPU_COUNT: '2'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m black --check src views tests scripts app.py config.py streamlit_app.py ui.py
+      - run: pytest --cov=commalaga --cov-report=term-missing
+      - run: python scripts/comprobar_entrega.py
