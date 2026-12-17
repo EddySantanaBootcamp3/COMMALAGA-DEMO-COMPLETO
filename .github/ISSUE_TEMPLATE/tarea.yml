@@ -1,0 +1,20 @@
+name: Tarea del proyecto
+description: Resultado verificable y responsable
+body:
+  - type: input
+    id: owner
+    attributes:
+      label: Responsable y provincia
+      placeholder: Eddy Santana Batista · Málaga / Sevilla / transversal
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Objetivo y criterio de aceptación
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidencia, archivos y comprobaciones
