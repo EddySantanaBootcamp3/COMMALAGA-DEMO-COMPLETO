@@ -1,0 +1,19 @@
+{
+  "source_file": "COMMALAGA-Streamlit.zip",
+  "source_sha256": "45becfeedd80485bb5afa4d96b6a5567d7019f0868af703f65506609e911a106",
+  "assets": {
+    "Manrope-Regular.ttf": "b5e3105945aac85a820133ec66b516a4514e6fb242b31f2696b15adf43683d46",
+    "logo.svg": "906fda7afe8074aa36efa5294aa592873651dc49d0897043652b48b01c9efdfc",
+    "hero_0.jpg": "f0e109976902da5a3a4cc147ab341a18eb5fa10cc829cd255e531d36d0c78f06",
+    "hero_1.jpg": "2dee62493dc3456f7ab5a1370055f6ee02dcd1bc956b034cc472f2bd613b8821",
+    "Manrope-Bold.ttf": "42f1d9457585365aff770da0605923d5adceb8a390761c031a60ae076e93b0db"
+  },
+  "changes": "Se conserva el trazado. SVG: dimensiones y viewBox explícitos. Fotografías del original, recomprimidas. Manrope original. Portada adaptada al último diseño claro.",
+  "reference_assets_sha256": {
+    "Manrope-Regular.ttf": "b5e3105945aac85a820133ec66b516a4514e6fb242b31f2696b15adf43683d46",
+    "logo.svg": "ed2c00266e212f10d43edd1fefa6dff2d0c8421c7751c18f6e891e5f45b7650d",
+    "hero_0.jpg": "f0e109976902da5a3a4cc147ab341a18eb5fa10cc829cd255e531d36d0c78f06",
+    "hero_1.jpg": "2dee62493dc3456f7ab5a1370055f6ee02dcd1bc956b034cc472f2bd613b8821",
+    "Manrope-Bold.ttf": "42f1d9457585365aff770da0605923d5adceb8a390761c031a60ae076e93b0db"
+  }
+}
