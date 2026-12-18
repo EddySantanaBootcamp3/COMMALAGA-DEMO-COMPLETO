@@ -1,0 +1,4 @@
+# Dependencias adicionales para regenerar documentos y la copia HTML.
+beautifulsoup4==4.14.2
+mistune==3.2.0
+reportlab>=4,<5

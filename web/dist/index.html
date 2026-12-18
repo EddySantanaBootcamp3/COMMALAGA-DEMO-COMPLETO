@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0F5C5C" />
+    <title>COMMALAGA · Movilidad y defensa de Carol y Eddy</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/site.css" />
+    <script defer src="js/data.js"></script>
+    <script defer src="js/defense-data.js"></script>
+    <script defer src="js/utils.js"></script>
+    <script defer src="js/maps.js"></script>
+    <script defer src="js/charts.js"></script>
+    <script defer src="js/app.js"></script>
+    <script defer src="js/defense.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#explorador">Saltar al análisis</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="#inicio" aria-label="COMMALAGA, inicio"
+          ><img src="assets/logo.svg" alt="COMMALAGA" width="220" height="30"
+        /></a>
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="#explorador">Explorar</a><a href="#comparativa">Comparar</a
+          ><a href="#modelos">Perfiles ML</a><a href="#proyecto">El proyecto</a
+          ><a href="#defensa">La defensa</a>
+        </nav>
+        <button id="open-presentation" class="button primary">Presentar</button
+        ><button
+          id="menu-toggle"
+          class="icon-button mobile-menu"
+          aria-label="Abrir navegación"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+      </div>
+      <nav id="mobile-nav" hidden>
+        <a href="#explorador">Explorar</a><a href="#comparativa">Comparar</a
+        ><a href="#modelos">Perfiles ML</a><a href="#proyecto">El proyecto</a
+        ><a href="#defensa">La defensa</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-gallery" aria-hidden="true">
+          <img id="hero-photo" src="assets/hero_0.jpg" alt="" />
+        </div>
+        <div class="hero-fade"></div>
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">OBSERVATORIO DE MOVILIDAD · ANDALUCÍA</p>
+            <h1>Inteligencia de movilidad para Málaga y Sevilla.</h1>
+            <p>
+              Analiza los desplazamientos y la dependencia territorial para
+              planificar con datos.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#explorador">Explorar análisis</a
+              ><a class="button outline" href="#defensa"
+                >Carol y Eddy · la defensa</a
+              >
+            </div>
+            <p class="hero-signature">
+              Un proyecto, dos territorios.<br /><strong>Carol y Eddy</strong> ·
+              Datos, decisiones y código.
+            </p>
+          </div>
+        </div>
+        <div class="gallery-caption">
+          <strong id="gallery-scene">Málaga · Alcazaba y Gibralfaro</strong>
+          <div>
+            <a
+              id="gallery-source"
+              href="https://commons.wikimedia.org/wiki/File:Muelle_Dos%2C_Alcazaba%2C_and_Gibralfaro_seen_from_M%C3%A1laga_bay.jpg"
+              target="_blank"
+              rel="noopener"
+              >Daniel Capilla</a
+            >
+            · <span id="gallery-license">CC BY-SA 4.0</span
+            ><button id="gallery-next">Cambiar vista</button>
+          </div>
+        </div>
+      </section>
+      <div class="source-rail">
+        <div class="wrap rail-inner">
+          <span>FUENTES <strong>Transportes + DERA</strong></span
+          ><span>PERIODO <strong>Marzo de 2023</strong></span
+          ><span>TERRITORIO <strong>Málaga / Sevilla</strong></span
+          ><a href="#proyecto">Datos y método</a>
+        </div>
+      </div>
+      <section class="wrap introduction">
+        <div>
+          <p class="eyebrow">DEL DATO A LA DECISIÓN</p>
+          <h2>Ver conexiones.<br />Entender dependencias.</h2>
+        </div>
+        <div class="intro-copy">
+          <p>
+            Un corredor con muchos viajes y una zona muy dependiente plantean
+            preguntas diferentes. Aquí puedes explorar ambas, comparar días y
+            descubrir perfiles territoriales.
+          </p>
+          <p>
+            Una base para priorizar estudios de servicio, contrastando después
+            horarios, capacidad, modos y costes.
+          </p>
+        </div>
+        <div class="scope-stats">
+          <div><strong>149</strong><span>zonas de movilidad</span></div>
+          <div><strong>209</strong><span>municipios DERA</span></div>
+          <div><strong>4</strong><span>fechas observadas</span></div>
+          <div>
+            <strong>471.893</strong><span>filas horarias agregadas</span>
+          </div>
+        </div>
+      </section>
+      <section id="explorador" class="analysis-section">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">EXPLORADOR TERRITORIAL</p>
+              <h2>El territorio, en movimiento.</h2>
+            </div>
+            <p>
+              Flujos hacia la capital y dependencia sobre todas las salidas
+              interzonales publicadas.
+            </p>
+          </div>
+          <div class="filter-panel">
+            <fieldset>
+              <legend>Provincia</legend>
+              <div class="segmented" id="province-buttons">
+                <button data-province="malaga" aria-pressed="true">
+                  Málaga</button
+                ><button data-province="sevilla" aria-pressed="false">
+                  Sevilla
+                </button>
+              </div>
+            </fieldset>
+            <div>
+              <label for="day-filter">Tipo de día</label
+              ><select id="day-filter">
+                <option value="work">Laborable</option>
+                <option value="holiday">Domingo</option>
+              </select>
+            </div>
+            <div>
+              <label for="top-filter"
+                >Orígenes del ranking <output id="top-value">10</output></label
+              ><input
+                id="top-filter"
+                type="range"
+                min="1"
+                max="25"
+                value="10"
+              />
+            </div>
+            <div>
+              <label for="dependency-filter"
+                >Dependencia mínima
+                <output id="dependency-value">0 %</output></label
+              ><input
+                id="dependency-filter"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                step="5"
+              />
+            </div>
+          </div>
+          <div class="selection-context">
+            <span id="selection-context"></span
+            ><button id="reset-filters" class="text-button">
+              Restablecer filtros
+            </button>
+          </div>
+          <div
+            class="metrics-strip"
+            id="explorer-metrics"
+            aria-live="polite"
+          ></div>
+          <div class="explorer-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Conexiones hacia la capital</h3>
+                  <p id="map-context"></p>
+                </div>
+                <select id="map-mode" aria-label="Indicador del mapa">
+                  <option value="flows">Flujos</option>
+                  <option value="dependency">Dependencia</option>
+                </select>
+              </div>
+              <div id="main-map" class="map-box"></div>
+              <div class="map-bottom">
+                <span id="map-legend"></span
+                ><button
+                  id="toggle-motion"
+                  class="text-button"
+                  aria-pressed="true"
+                >
+                  Pausar flujos
+                </button>
+              </div>
+              <p class="figure-note">
+                Grosor en escala de raíz cuadrada, con mínimo visible.
+                Conexiones entre zonas; no son rutas por carretera. La animación
+                indica dirección, no movimientos GPS.
+              </p>
+            </article>
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Los orígenes, en orden</h3>
+                  <p>Viajes medios al día hacia la capital</p>
+                </div>
+                <span class="tag" id="ranking-count"></span>
+              </div>
+              <div id="ranking-chart" class="ranking-scroll"></div>
+              <p class="figure-note">
+                Selecciona una barra o una zona del mapa para abrir su ficha.
+              </p>
+            </article>
+          </div>
+          <div class="zone-hour-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="eyebrow">FICHA TERRITORIAL</p>
+                  <h3 id="zone-title"></h3>
+                </div>
+              </div>
+              <select id="zone-select" aria-label="Consultar una zona"></select>
+              <div id="zone-details"></div>
+              <div id="zone-daily-chart"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>El pulso de las 24 horas</h3>
+                  <p id="hour-scope-label"></p>
+                </div>
+                <select id="hour-scope" aria-label="Alcance del perfil horario">
+                  <option value="selection">Selección del mapa</option>
+                  <option value="all">Toda la provincia</option>
+                  <option value="zone">Zona de la ficha</option>
+                </select>
+              </div>
+              <div id="hour-chart"></div>
+              <p class="figure-note">
+                Hora de inicio del viaje · media diaria sobre las fechas del
+                tipo elegido.
+              </p>
+            </article>
+          </div>
+          <details class="table-disclosure">
+            <summary>
+              Ver la tabla de la selección y descargar los datos
+            </summary>
+            <div class="download-actions">
+              <button id="download-selection" class="button outline">
+                Selección CSV</button
+              ><button id="download-hourly" class="button outline">
+                Flujos horarios CSV</button
+              ><button id="download-map" class="button outline">
+                Mapa SVG
+              </button>
+            </div>
+            <div id="selection-table" class="table-scroll"></div>
+          </details>
+        </div>
+      </section>
+      <section class="wrap comparison-section" id="comparativa">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EL CAMBIO ENTRE DÍAS</p>
+            <h2>Una ciudad.<br />Dos ritmos.</h2>
+          </div>
+          <div>
+            <p>
+              Dos laborables frente a dos domingos. Medias diarias con fechas
+              visibles y el mismo territorio.
+            </p>
+            <label for="comparison-province" class="visually-hidden"
+              >Provincia de toda la web</label
+            ><select id="comparison-province">
+              <option value="malaga">Málaga</option>
+              <option value="sevilla">Sevilla</option>
+            </select>
+          </div>
+        </div>
+        <div class="paired-maps">
+          <article class="map-tile">
+            <div>
+              <h3>Laborable</h3>
+              <span>1 y 2 de marzo de 2023</span>
+            </div>
+            <div id="work-map" class="map-box compact"></div>
+          </article>
+          <article class="map-tile">
+            <div>
+              <h3>Domingo</h3>
+              <span>5 y 12 de marzo de 2023</span>
+            </div>
+            <div id="holiday-map" class="map-box compact"></div>
+          </article>
+        </div>
+        <p class="figure-note">
+          Ambos mapas comparten la escala del grosor. Cada mapa utiliza el Top N
+          y el umbral para su tipo de día. La dispersión y la tabla comparan
+          todas las zonas provinciales.
+        </p>
+        <div class="comparison-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <h3>¿Qué cambia hacia la capital?</h3>
+                <p>Un punto por zona · línea de igualdad como referencia</p>
+              </div>
+            </div>
+            <div id="comparison-chart"></div>
+          </article>
+          <article id="comparison-reading" class="comparison-reading"></article>
+        </div>
+        <details class="table-disclosure">
+          <summary>Consultar cambios de volumen y posición</summary>
+          <button id="download-comparison" class="button outline">
+            Comparación CSV
+          </button>
+          <div class="table-scroll" id="comparison-table"></div>
+        </details>
+      </section>
+      <section id="modelos" class="ml-section">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MACHINE LEARNING EXPLICABLE</p>
+              <h2>Patrones que abren<br />nuevas preguntas.</h2>
+            </div>
+            <p>
+              Explora perfiles similares. Estandarización, KMeans y Ward;
+              evaluación interna y límites a la vista.
+            </p>
+          </div>
+          <div class="ml-topbar">
+            <div>
+              <label for="model-select">Candidato calculado</label
+              ><select id="model-select"></select>
+            </div>
+            <p>
+              Se estudian todas las zonas provinciales con datos completos. Los
+              ajustes se han calculado con Python sobre la instantánea; elegir
+              uno muestra sus resultados.
+            </p>
+            <button id="download-segments" class="button outline">
+              Segmentos CSV
+            </button>
+          </div>
+          <div id="ml-metrics" class="metrics-strip"></div>
+          <div class="ml-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Un mapa de perfiles</h3>
+                  <p>Dependencia y cambio de salidas</p>
+                </div>
+                <button id="clear-cluster" class="text-button">
+                  Todos los grupos
+                </button>
+              </div>
+              <div id="cluster-legend" class="cluster-legend"></div>
+              <div id="cluster-chart"></div>
+              <p class="figure-note">
+                Los números de grupo identifican particiones dentro de esta
+                provincia. No equivalen entre Málaga y Sevilla.
+              </p>
+            </article>
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Elegir con evidencia</h3>
+                  <p>Codo de KMeans y comparación de candidatos</p>
+                </div>
+              </div>
+              <div id="elbow-chart"></div>
+              <div id="model-reading" class="model-reading"></div>
+            </article>
+          </div>
+          <details class="table-disclosure">
+            <summary>
+              Ver variables, medianas de grupos y evaluación completa
+            </summary>
+            <div class="method-variables">
+              <div>
+                <strong>Dependencia</strong>
+                <p>Capital / salidas interzonales.</p>
+              </div>
+              <div>
+                <strong>Cambio de salidas</strong>
+                <p>Domingo frente a laborable.</p>
+              </div>
+              <div>
+                <strong>Balance</strong>
+                <p>Entradas / salidas, laborable.</p>
+              </div>
+              <div>
+                <strong>Volumen</strong>
+                <p>Logaritmo de 1 + salidas.</p>
+              </div>
+            </div>
+            <h4>Medianas del candidato elegido</h4>
+            <div id="profile-table" class="table-scroll"></div>
+            <h4>Todos los candidatos</h4>
+            <div id="model-table" class="table-scroll"></div>
+          </details>
+        </div>
+      </section>
+      <section class="wrap project-section" id="proyecto">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DEL ORIGEN AL RESULTADO</p>
+            <h2>Todo tiene<br />una explicación.</h2>
+          </div>
+          <p>
+            Fuentes, limpieza, EDA, código, pruebas y manuales reunidos para
+            consultar y defender el proyecto.
+          </p>
+        </div>
+        <div class="process-line">
+          <div><strong>Fuente</strong><span>Transportes + DERA</span></div>
+          <div><strong>Preparación</strong><span>Agregar y validar</span></div>
+          <div><strong>Territorio</strong><span>Conservar zonas _AM</span></div>
+          <div><strong>Análisis</strong><span>Indicadores + ML</span></div>
+          <div>
+            <strong>Decisión</strong><span>Contrastar el servicio</span>
+          </div>
+        </div>
+        <div
+          class="project-tabs"
+          role="tablist"
+          aria-label="Documentación del proyecto"
+        >
+          <button role="tab" data-doc-tab="method" aria-selected="true">
+            Datos y método</button
+          ><button role="tab" data-doc-tab="code" aria-selected="false">
+            Código explicado</button
+          ><button role="tab" data-doc-tab="eda" aria-selected="false">
+            EDA y notebooks</button
+          ><button role="tab" data-doc-tab="quality" aria-selected="false">
+            Calidad</button
+          ><button role="tab" data-doc-tab="team" aria-selected="false">
+            Organización</button
+          ><button role="tab" data-doc-tab="manuals" aria-selected="false">
+            Manuales
+          </button>
+        </div>
+        <div id="project-content" class="project-content" role="tabpanel"></div>
+        <div class="delivery-band">
+          <div>
+            <h3>El proyecto también se puede descargar.</h3>
+            <p>
+              Aplicación Python, datos preparados, notebooks ejecutados, tests y
+              manuales. La web y el guion conjunto tienen sus propias descargas.
+            </p>
+          </div>
+          <div class="delivery-buttons">
+            <a
+              class="button primary"
+              href="https://github.com/EddySantanaBootcamp3/COMMALAGA-DEMO-COMPLETO/archive/refs/heads/main.zip"
+              download
+              >Proyecto Python completo</a
+            ><a
+              class="button outline"
+              id="download-offline"
+              href="downloads/COMMALAGA-Proyecto-Completo.html"
+              download
+              >Web para usar sin conexión</a
+            ><a class="text-link" href="data/manifest.json" download
+              >Manifiesto y fuentes</a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="defensa" class="defense-section">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CAROL Y EDDY / DEFENSA CONJUNTA</p>
+              <h2>Contar el resultado.<br />Explicar cada decisión.</h2>
+            </div>
+            <p>
+              Un guion de 30 minutos, con tiempos, demostraciones y acceso al
+              código. Preparado para ensayar y adaptar entre ambos.
+            </p>
+          </div>
+          <div class="defense-timeline">
+            <span><strong>4 min</strong>Introducción compartida</span
+            ><span class="eddy"><strong>10 min</strong>Eddy · Málaga</span
+            ><span class="carol"><strong>10 min</strong>Carol · Sevilla</span
+            ><span><strong>2 + 4 min</strong>Cierre y preguntas</span>
+          </div>
+          <div class="defense-layout">
+            <aside class="chapter-navigation">
+              <div class="speaker-filters" id="speaker-filters">
+                <button data-speaker="all" aria-pressed="true">Todos</button
+                ><button data-speaker="Eddy" aria-pressed="false">Eddy</button
+                ><button data-speaker="Carol" aria-pressed="false">
+                  Carol
+                </button>
+              </div>
+              <div id="chapter-list"></div>
+            </aside>
+            <article class="speech-card">
+              <div id="speech-meta" class="speech-meta"></div>
+              <h3 id="speech-title"></h3>
+              <div id="speech-cue" class="speech-cue"></div>
+              <div id="speech-text" class="speech-text"></div>
+              <div class="speech-actions">
+                <button class="button primary" id="speech-demo">
+                  Ir a la demostración</button
+                ><button class="button outline" id="speech-copy">
+                  Copiar texto</button
+                ><button class="button outline" id="speech-read">
+                  Escuchar guion
+                </button>
+              </div>
+              <p class="figure-note">
+                Lectura con voz sintética del navegador. Los tiempos se ajustan
+                mediante el ensayo.
+              </p>
+            </article>
+          </div>
+          <div class="defense-downloads">
+            <button class="button primary" id="open-presentation-bottom">
+              Abrir modo presentación</button
+            ><a
+              class="button outline"
+              href="downloads/Guion-Carol-Eddy.pdf"
+              download
+              >Guion conjunto PDF</a
+            ><a class="text-link" href="downloads/Guion-Carol-Eddy.md" download
+              >Texto completo</a
+            >
+          </div>
+          <div class="qa-heading">
+            <p class="eyebrow">PREGUNTAS QUE MERECE LA PENA PREPARAR</p>
+            <h3>La defensa continúa en las respuestas.</h3>
+          </div>
+          <div id="faq-list" class="faq-list"></div>
+        </div>
+      </section>
+      <section class="wrap future-section" id="futuro">
+        <div>
+          <p class="eyebrow">EL SIGUIENTE PASO</p>
+          <h2>Más periodos.<br />Más contraste con el servicio real.</h2>
+        </div>
+        <div>
+          <p>
+            Ampliar fechas, comprobar estabilidad temporal y sumar oferta,
+            capacidad y costes. Los transbordos, billetes y tiempos de viaje
+            necesitan fuentes adicionales.
+          </p>
+          <button class="text-button" data-doc-open="metodologia">
+            Ver alcance y mejoras
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <div>
+          <img src="assets/logo.svg" alt="COMMALAGA" width="200" height="27" />
+          <p>
+            Inteligencia de movilidad para Málaga y Sevilla.<br />Proyecto
+            formativo · Carol y Eddy.
+          </p>
+        </div>
+        <div>
+          <h2>Explorar</h2>
+          <a href="#explorador">Conexiones y dependencia</a
+          ><a href="#comparativa">Comparación de días</a
+          ><a href="#modelos">Perfiles ML</a>
+        </div>
+        <div>
+          <h2>Comprender</h2>
+          <a href="#proyecto">Fuentes y código</a
+          ><a href="#defensa">Guion y defensa</a
+          ><a href="assets/ATRIBUCIONES.md">Atribuciones visuales</a>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <span
+          >Transportes · IECA / DERA · Cuatro fechas históricas de marzo de
+          2023</span
+        ><span
+          >Implementación asistida por IA, con validación documentada.</span
+        >
+      </div>
+    </footer>
+    <dialog
+      id="document-dialog"
+      class="document-dialog"
+      aria-labelledby="document-title"
+    >
+      <div class="dialog-bar">
+        <h2 id="document-title"></h2>
+        <button
+          class="icon-button"
+          id="close-document"
+          aria-label="Cerrar documento"
+        >
+          ×
+        </button>
+      </div>
+      <article id="document-body" class="document-body"></article>
+    </dialog>
+    <dialog
+      id="presentation-dialog"
+      class="presentation-dialog"
+      aria-labelledby="presentation-title"
+    >
+      <div class="presentation-bar">
+        <img
+          src="assets/logo.svg"
+          alt="COMMALAGA"
+          width="175"
+          height="24"
+        /><span id="presentation-position"></span>
+        <div class="presentation-timer">
+          <span id="presentation-time">00:00</span
+          ><button id="timer-toggle" class="text-button">Iniciar reloj</button
+          ><button id="timer-reset" class="text-button">Reiniciar</button>
+        </div>
+        <button id="toggle-notes" class="text-button" aria-pressed="true">
+          Ocultar guion</button
+        ><button
+          id="close-presentation"
+          class="icon-button"
+          aria-label="Cerrar presentación"
+        >
+          ×
+        </button>
+      </div>
+      <div class="presentation-layout">
+        <section id="presentation-stage" class="presentation-stage">
+          <p id="presentation-stage-label" class="eyebrow"></p>
+          <h2 id="presentation-title"></h2>
+          <div id="presentation-visual"></div>
+        </section>
+        <aside id="presentation-notes" class="presentation-notes">
+          <p id="presentation-speaker" class="eyebrow"></p>
+          <div id="presentation-cue" class="speech-cue"></div>
+          <div id="presentation-speech" class="speech-text"></div>
+        </aside>
+      </div>
+      <nav class="presentation-navigation">
+        <button id="previous-slide" class="button outline">Anterior</button
+        ><button id="presentation-demo" class="button primary">
+          Abrir demostración</button
+        ><button id="next-slide" class="button outline">Siguiente</button>
+      </nav>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <noscript
+      >Activa JavaScript para explorar los mapas. Las fuentes y el proyecto
+      Python pueden descargarse desde esta página.</noscript
+    >
+  </body>
+</html>

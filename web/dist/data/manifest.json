@@ -1,0 +1,81 @@
+{
+  "created_at": "2026-12-17T20:38:11.537442+00:00",
+  "calendar": {
+    "2023-03-01": "Laborable",
+    "2023-03-02": "Laborable",
+    "2023-03-05": "Festivo / domingo",
+    "2023-03-12": "Festivo / domingo"
+  },
+  "scope": "Málaga y Sevilla; todos los destinos de las salidas y orígenes de las entradas",
+  "sources": [
+    {
+      "file": "dera.geojson",
+      "url": "https://www.ideandalucia.es/services/DERA_g13_limites_administrativos/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=DERA_g13_limites_administrativos%3Ag13_01_TerminoMunicipal&outputFormat=application%2Fjson&srsName=EPSG%3A4326&CQL_FILTER=provincia+IN+%28%27M%C3%A1laga%27%2C%27Sevilla%27%29",
+      "status": "cache_fresh",
+      "bytes": 4344319,
+      "sha256": "e5b65bc15fcd4524c829a93494d011acd9219940dd995a44e3ea15e6d36ed020",
+      "checked_at": "2026-12-17T20:37:51.158092+00:00"
+    },
+    {
+      "file": "relation.csv",
+      "url": "https://movilidad-opendata.mitma.es/zonificacion/relacion_ine_zonificacionMitma.csv",
+      "status": "cache_fresh",
+      "bytes": 1919214,
+      "sha256": "7c95e27e6ef4d314749423928173451eefd8fdc618996ca40e1f90a776ce46b9",
+      "checked_at": "2026-12-17T20:37:51.159746+00:00"
+    },
+    {
+      "file": "names.csv",
+      "url": "https://movilidad-opendata.mitma.es/zonificacion/zonificacion_municipios/nombres_municipios.csv",
+      "status": "cache_fresh",
+      "bytes": 91538,
+      "sha256": "a69bdf634190380a346635afaebba90215a774ae0dfe0d62538f774f46a0cfbd",
+      "checked_at": "2026-12-17T20:37:51.160000+00:00"
+    },
+    {
+      "file": "20230301.csv.gz",
+      "url": "https://movilidad-opendata.mitma.es/estudios_basicos/por-municipios/viajes/ficheros-diarios/2023-03/20230301_Viajes_municipios.csv.gz",
+      "status": "cache_fresh",
+      "bytes": 126193852,
+      "sha256": "fc32a305ac8ed00917854658e7156a45811934523c4bb9af5038e15ff5588ecf",
+      "checked_at": "2026-12-17T20:37:51.625370+00:00"
+    },
+    {
+      "file": "20230302.csv.gz",
+      "url": "https://movilidad-opendata.mitma.es/estudios_basicos/por-municipios/viajes/ficheros-diarios/2023-03/20230302_Viajes_municipios.csv.gz",
+      "status": "cache_fresh",
+      "bytes": 127727672,
+      "sha256": "f2bceb8d279fec20ad2f310a474bae4ad7dd92fd1f94a22b4a6d31e53cc1b25c",
+      "checked_at": "2026-12-17T20:37:55.584983+00:00"
+    },
+    {
+      "file": "20230305.csv.gz",
+      "url": "https://movilidad-opendata.mitma.es/estudios_basicos/por-municipios/viajes/ficheros-diarios/2023-03/20230305_Viajes_municipios.csv.gz",
+      "status": "cache_fresh",
+      "bytes": 108104393,
+      "sha256": "97fe1c07f1224bbd5e49dcfcd0c970fba74d565ae4f9f19679f42603483a9790",
+      "checked_at": "2026-12-17T20:37:59.566910+00:00"
+    },
+    {
+      "file": "20230312.csv.gz",
+      "url": "https://movilidad-opendata.mitma.es/estudios_basicos/por-municipios/viajes/ficheros-diarios/2023-03/20230312_Viajes_municipios.csv.gz",
+      "status": "cache_fresh",
+      "bytes": 113668325,
+      "sha256": "269cae08073b045f388aa52f8754e8f64e03ca57d47897cb3131d3d085ecbffc",
+      "checked_at": "2026-12-17T20:38:03.199943+00:00"
+    }
+  ],
+  "geography": {
+    "municipalities": 209,
+    "zones": 149,
+    "unmapped": []
+  },
+  "unmapped_flow_zones": [],
+  "rows": 471893,
+  "is_synthetic": false,
+  "od_version": "2, antes del cambio metodológico de julio de 2025",
+  "outputs": {
+    "flows.csv.gz": "bb189434c09c161773abb76b7965b58b735abaa7a29a8abfc9e9fcf280f6e280",
+    "zones.geojson": "a9bd5f3ccf72096b816cfe904ffd60ffcee951af8e129d552773005bc71fa360"
+  }
+}

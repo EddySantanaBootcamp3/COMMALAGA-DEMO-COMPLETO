@@ -8,6 +8,16 @@ Un observatorio para localizar corredores hacia las capitales, medir dependencia
 
 **Empieza por [EMPEZAR-AQUI.html](EMPEZAR-AQUI.html)** en la copia descargada: reúne aplicación, resultados, presentación y manuales. En GitHub se muestra su código fuente; ábrelo desde tu ordenador para ver la portada.
 
+## Web completa y defensa conjunta
+
+La [web publicada](https://commalaga-malaga-sevilla-defensa.divinepheasant2.chatgpt.site) integra mapas, gráficos, filtros, ML, fuentes, notebooks, manuales y el guion propuesto de **Carol y Eddy**. Su publicación actual es privada en la cuenta propietaria.
+
+La carpeta [web](web) contiene todos sus archivos y pruebas. Para verla sin conexión, abre [COMMALAGA-Proyecto-Completo.html](web/dist/downloads/COMMALAGA-Proyecto-Completo.html) desde la copia descargada, o ejecuta [ABRIR-WEB.cmd](web/ABRIR-WEB.cmd). En GitHub los HTML se muestran como código fuente.
+
+[Guion conjunto PDF](web/dist/downloads/Guion-Carol-Eddy.pdf) · [Guion editable](web/dist/downloads/Guion-Carol-Eddy.md) · [Manual y estructura de la web](web/README.md).
+
+El guion conjunto es una propuesta para ensayar y adaptar entre ambos. La autoría de esta implementación individual permanece en Eddy; no se atribuyen a Carol tareas realizadas ni aprobación.
+
 ## Abrir la aplicación
 
 En Windows, instala Python 3.11 o 3.12 de 64 bits y haz doble clic en **ABRIR-WINDOWS.bat**. La primera instalación necesita Internet; las siguientes aperturas usan los datos locales.
@@ -20,7 +30,7 @@ python -m pip install -e ".[dev]"
 streamlit run streamlit_app.py
 ```
 
-La aplicación se abre en `http://localhost:8501`. No hay una app pública desplegada.
+Streamlit se abre en `http://localhost:8501`. La web explicativa y de defensa tiene el enlace privado indicado arriba.
 
 ## Entregables y navegación
 
